@@ -32,14 +32,15 @@ LINE1_BASES = {"A": 591, "T": 497, "G": 394, "C": 361}
 # base is its complement. Adenine opposite T, thymine opposite A.
 COMPLEMENT = {"A": "T", "T": "A", "G": "C", "C": "G"}
 NUCLEOSIDE_BASE = {
-    "EFdA": "A",
-    "2-Cl-EdA": "A",
-    "EdA": "A",
-    "EtAdA": "A",
-    "EdDAP": "A",
-    "EdG": "G",
-    "EdC": "C",
+    "4'Ed2FA": "A",
+    "4'Ed2ClA": "A",
+    "4'EdA": "A",
+    "4'EtAdA": "A",
+    "4'Ed2AA": "A",
+    "4'EdG": "G",
+    "4'EdC": "C",
     "4'-E-FdC": "C",
+    "ROME-82": "C",
     "TAF": "A",
     "TDF": "A",
     "TFV": "A",
@@ -61,6 +62,13 @@ PMOL_TO_NM = 2500.0
 REFERENCE_NM = 100_000.0
 
 NUCLEOSIDE_TYPES = {"nucleoside", "nucleoside_jones", "nucleoside_baldwin"}
+# Crowded labels. The default is above and to the right of the point.
+LABEL_POSITION = {
+    "4'Ed2ClA": "bottom right",
+    # TAF and 4'EdC sit on nearly the same point.
+    "TAF": "top left",
+    "4'EdC": "bottom right",
+}
 TRIPHOSPHATE_TYPES = {
     "triphosphate",
     "triphosphate_baldwin_htrf",
@@ -265,7 +273,7 @@ def scatter_figure(
                 y=line1[indexes],
                 mode="markers+text",
                 text=[point["short"] for point in chosen],
-                textposition="top right",
+                textposition=[LABEL_POSITION.get(point["short"], "top right") for point in chosen],
                 textfont=dict(size=text_size, color="#000000", family="Inter, sans-serif"),
                 cliponaxis=False,
                 marker=marker,
